@@ -1,23 +1,25 @@
 # Lavan Kumar Gajula
 
-**Data Engineer | AI Systems Researcher | New York, NY**
+**Senior Applied AI Engineer** · Las Vegas, NV
 
-📧 lavankumargajula9@gmail.com | 📍 Jersey City, NJ
+[Résumé](https://github.com/lavankumargajula9/lavankumargajula9/blob/main/RESUME.md) · [LinkedIn](https://www.linkedin.com/in/lavan-gajula-a70a7b1a0/) · [Email](mailto:lavankumargajula9@gmail.com)
 
-## Research Focus
-Agentic AI Systems — how AI agents can make reliable,
-business-aware decisions in production environments.
+I build AI tools for the people who review and act on their outputs. At Source Sphere, I help finance analysts find answers in company records and check reported figures against the underlying data.
 
-## Current Research Project
-**FitExpert** — A return-policy-aware structured agent architecture
-addressing four documented LLM failure modes in luxury fashion e-commerce.
-Preparing for arxiv submission June 2026.
-→ [View Repository](https://github.com/lavankumargajula9/fitexpert)
+## Selected work
 
-## Background
-- MS Data Science & Analytics — GPA 3.8
-- 4+ years Data Engineering — 5TB+ daily pipelines, 200+ data sources
-- PhD applicant Fall 2027 — Agentic AI Systems research
+- **Creative workflows at Complex NTWRK** — I connected ComfyUI to the editorial CMS for sneaker imagery. For a separate editorial assistant, I built regression tests to check whether retrieved sources supported generated drafts.
+- **Customer support at Lara Design** — I integrated Shopify and WhatsApp so customers could ask about returns while staff retained control over refunds. The system reduced manual support work by 35%.
+- **Data engineering** — I automated documentation for 476 dbt semantic views at Complex and built healthcare pipelines at Infosys that processed over 5 TB daily.
 
-## Technical Skills
-Python | SQL | AWS | Apache Spark | Kafka | Shopify API | n8n | Claude API
+## Public projects
+
+| Project | What to look for |
+| --- | --- |
+| [Feedback triage agent](https://github.com/lavankumargajula9/feedback-triage-agent) | How a four-step LangGraph workflow compares with a single prompt on hand-labeled customer conversations. |
+| [FitExpert](https://github.com/lavankumargajula9/fitexpert) | The research write-up behind the fashion support workflow, including how return policies affect sizing recommendations. |
+| [AI agent platform](https://github.com/lavankumargajula9/ai-agent-platform) | How MCP tools, LangGraph and data quality checks work together to process healthcare claims. |
+
+## Tools I use
+
+Python · SQL · FastAPI · TypeScript · React · LangGraph · LangSmith · ComfyUI · Snowflake · dbt · AWS
