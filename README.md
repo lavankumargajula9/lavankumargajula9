@@ -16,9 +16,9 @@ I build AI tools for the people who review and act on their outputs. At Source S
 
 | Project | What to look for |
 | --- | --- |
-| [Feedback triage agent](https://github.com/lavankumargajula9/feedback-triage-agent) | How a four-step LangGraph workflow compares with a single prompt on hand-labeled customer conversations. |
-| [FitExpert](https://github.com/lavankumargajula9/fitexpert) | The research write-up behind the fashion support workflow, including how return policies affect sizing recommendations. |
-| [AI agent platform](https://github.com/lavankumargajula9/ai-agent-platform) | How MCP tools, LangGraph and data quality checks work together to process healthcare claims. |
+| [Feedback triage agent](https://github.com/lavankumargajula9/feedback-triage-agent) | Run a four-step LangGraph workflow offline and preview a comparison against a single prompt. Final labels are pending. |
+| [FitExpert](https://github.com/lavankumargajula9/fitexpert) | Run the sizing CLI and see how a return policy changes the recommendation for a borderline fit. |
+| [AI agent platform](https://github.com/lavankumargajula9/ai-agent-platform) | Route 215 synthetic claims through quality checks and inspect exceptions with LangGraph and MCP. |
 
 ## Tools I use
 
