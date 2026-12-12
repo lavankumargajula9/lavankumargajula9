@@ -3,3 +3,12 @@ __pycache__/
 .ruff_cache/
 studio.json
 shoe.png
+
+.venv/
+.env
+.pytest_cache/
+
+preview.json
+jacket.json
+config.local.json
+*.safetensors

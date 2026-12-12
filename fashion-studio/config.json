@@ -1,0 +1,16 @@
+{
+  "revision": "1.0.0",
+  "checkpoint": "sd_xl_base_1.0.safetensors",
+  "lora": null,
+  "subjects": {
+    "shoe": "Editorial photo of one running shoe.",
+    "jacket": "Editorial photo of a single tailored jacket."
+  },
+  "scenes": {
+    "rain": "Wet asphalt at dusk, amber window reflections, shallow depth of field",
+    "studio": "Warm grey seamless studio backdrop, diffused daylight, soft contact shadow"
+  },
+  "negative": "text, watermark, duplicate, floating object",
+  "sampling": {"steps": 28, "cfg": 6.5, "sampler_name": "euler", "scheduler": "normal", "denoise": 1.0},
+  "mask_growth": 4
+}

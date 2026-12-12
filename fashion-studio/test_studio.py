@@ -1,12 +1,14 @@
 import json
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
-import studio
+import comfy_client
+from graph import workflow
 
 
 def example(scene="rain", seed=42):
-    return studio.workflow("shoe.png", "model.safetensors", scene, seed)
+    return workflow("shoe.png", "model.safetensors", scene, seed)
 
 
 class StudioTests(unittest.TestCase):
@@ -36,14 +38,50 @@ class StudioTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             example(seed=-1)
         with self.assertRaises(ValueError):
-            studio.workflow("../shoe.png", "model.safetensors", "rain", 0)
+            workflow("../shoe.png", "model.safetensors", "rain", 0)
 
-    @patch("studio.urlopen")
+    @patch("comfy_client.urlopen")
     def test_submit(self, send):
         response = send.return_value.__enter__.return_value
         response.read.return_value = b'{"prompt_id":"sample"}'
-        self.assertEqual(studio.queue(example()), "sample")
+        self.assertEqual(comfy_client.queue(example()), "sample")
         self.assertEqual(json.loads(send.call_args.args[0].data), {"prompt": example()})
         response.read.return_value = b'{"node_errors":{"1":"invalid model"}}'
-        with self.assertRaises(ValueError):
-            studio.queue(example())
+        with self.assertRaises(comfy_client.QueueError):
+            comfy_client.queue(example())
+
+    def test_export_matches_reviewed_graph(self):
+        expected = json.loads(Path(__file__).with_name("rain.json").read_text())
+        self.assertEqual(
+            workflow("shoe.png", "sd_xl_base_1.0.safetensors", "rain", 42), expected
+        )
+
+    def test_scene_change_preserves_sampling_and_mask(self):
+        rain, studio = example(), example("studio")
+        self.assertEqual({key for key in rain if rain[key] != studio[key]}, {"3", "9"})
+
+    @patch("comfy_client.urlopen", side_effect=TimeoutError)
+    def test_timeout_does_not_duplicate_job(self, send):
+        with self.assertRaises(comfy_client.QueueError):
+            comfy_client.queue(example())
+        send.assert_called_once()
+
+    def test_editor_export_matches_api_connections(self):
+        ui = json.loads(Path(__file__).with_name("workflow.json").read_text())
+        graph = workflow("shoe.png", "sd_xl_base_1.0.safetensors", "rain", 42)
+        nodes = {str(node["id"]): node for node in ui["nodes"]}
+        self.assertEqual(
+            {key: node["type"] for key, node in nodes.items()},
+            {key: node["class_type"] for key, node in graph.items()},
+        )
+        connections = {}
+        for _, source, output, destination, slot, _ in ui["links"]:
+            name = nodes[str(destination)]["inputs"][slot]["name"]
+            connections[str(destination), name] = [str(source), output]
+        expected = {
+            (key, name): value
+            for key, node in graph.items()
+            for name, value in node["inputs"].items()
+            if isinstance(value, list)
+        }
+        self.assertEqual(connections, expected)
