@@ -16,6 +16,7 @@ I build AI tools for the people who review and act on their outputs. At Source S
 
 | Project | What to look for |
 | --- | --- |
+| [Fashion Studio](https://github.com/lavankumargajula9/lavankumargajula9/tree/main/fashion-studio) | Inspect a ComfyUI graph for masked sneaker background edits and run the offline Python tests. |
 | [Feedback triage agent](https://github.com/lavankumargajula9/feedback-triage-agent) | Run a four-step LangGraph workflow offline and preview a comparison against a single prompt. Final labels are pending. |
 | [FitExpert](https://github.com/lavankumargajula9/fitexpert) | Run the sizing CLI and see how a return policy changes the recommendation for a borderline fit. |
 | [AI agent platform](https://github.com/lavankumargajula9/ai-agent-platform) | Route 215 synthetic claims through quality checks and inspect exceptions with LangGraph and MCP. |
